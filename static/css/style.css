@@ -424,3 +424,299 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* Destination Results */
+
+.results-section {
+    min-height: 85vh;
+    background: #0d0d0d;
+    padding: 90px 10%;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.destination-card {
+    background: #191919;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    border-color: #8b5cf6;
+    transform: translateY(-5px);
+}
+
+.destination-info h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    margin: 12px 0 20px;
+}
+
+.destination-info p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.no-results {
+    padding: 40px;
+    background: #191919;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+.no-results p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+/* Destination Results Page */
+
+.results-section {
+    min-height: 100vh;
+    background: #080808;
+    padding: 90px 7%;
+}
+
+.results-heading {
+    max-width: 850px;
+    margin-bottom: 55px;
+}
+
+.results-heading h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(40px, 5vw, 65px);
+    letter-spacing: -2.5px;
+    margin: 20px 0;
+}
+
+.results-heading h1 span {
+    color: #a78bfa;
+}
+
+.results-description {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.trip-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.trip-summary span {
+    color: #c4b5fd;
+    background: #191522;
+    border: 1px solid #34264e;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+/* Cards Layout */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Individual Card */
+
+.destination-card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+    border-color: #8b5cf6;
+}
+
+.destination-image {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+}
+
+.destination-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.destination-card:hover .destination-image img {
+    transform: scale(1.06);
+}
+
+.destination-location {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    background: rgba(8, 8, 8, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    backdrop-filter: blur(8px);
+}
+
+/* Card Content */
+
+.destination-content {
+    padding: 22px;
+}
+
+.destination-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.destination-title h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 23px;
+}
+
+.destination-arrow {
+    color: #a78bfa;
+    font-size: 22px;
+}
+
+.destination-highlights {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 13px 0 18px;
+    min-height: 42px;
+}
+
+/* Travel Style Tags */
+
+.destination-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 22px;
+}
+
+.destination-tags span {
+    font-size: 10px;
+    color: #c4b5fd;
+    background: #211a30;
+    border: 1px solid #382b50;
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+/* Budget and Duration */
+
+.destination-details {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #303030;
+    padding-top: 18px;
+    margin-bottom: 22px;
+}
+
+.destination-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.destination-details small {
+    color: #858585;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.destination-details strong {
+    color: white;
+    font-size: 16px;
+}
+
+/* Explore Button */
+
+.destination-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    background: #8b5cf6;
+    padding: 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.destination-button:hover {
+    background: #7040df;
+}
+
+/* Empty Results */
+
+.no-results {
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 40px;
+}
+
+.no-results h2 {
+    margin-bottom: 15px;
+}
+
+.no-results p {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.results-footer {
+    margin-top: 45px;
+}
+
+.results-footer a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+    .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .results-section {
+        padding: 65px 6%;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-image {
+        height: 220px;
+    }
+
+    .results-heading h1 {
+        letter-spacing: -1px;
+    }
+}

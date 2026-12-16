@@ -16,6 +16,7 @@ def discover():
 
 
 # Sample destination database
+
 destinations = [
     {
         "name": "Manali",
@@ -23,7 +24,9 @@ destinations = [
         "budget": 8500,
         "days": 4,
         "styles": ["Adventure", "Nature", "Road Trip"],
-        "interests": ["trekking", "mountains", "snow"]
+        "interests": ["trekking", "mountains", "snow"],
+        "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85",
+        "highlights": ["Mountain views", "Trekking", "Snow adventures"]
     },
     {
         "name": "Rishikesh",
@@ -31,7 +34,9 @@ destinations = [
         "budget": 4500,
         "days": 3,
         "styles": ["Adventure", "Relaxation", "Nature"],
-        "interests": ["rafting", "river", "yoga"]
+        "interests": ["rafting", "river", "yoga"],
+        "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
+        "highlights": ["River rafting", "Ganga ghats", "Yoga"]
     },
     {
         "name": "Jaipur",
@@ -39,7 +44,9 @@ destinations = [
         "budget": 7000,
         "days": 3,
         "styles": ["Culture", "Relaxation"],
-        "interests": ["forts", "heritage", "culture"]
+        "interests": ["forts", "heritage", "culture"],
+        "image": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
+        "highlights": ["Historic forts", "Palaces", "Local markets"]
     },
     {
         "name": "Kasol",
@@ -47,7 +54,9 @@ destinations = [
         "budget": 6000,
         "days": 4,
         "styles": ["Adventure", "Nature"],
-        "interests": ["trekking", "mountains", "nature"]
+        "interests": ["trekking", "mountains", "nature"],
+        "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85",
+        "highlights": ["Parvati Valley", "Nature walks", "Mountain cafés"]
     },
     {
         "name": "Goa",
@@ -55,9 +64,12 @@ destinations = [
         "budget": 12000,
         "days": 5,
         "styles": ["Relaxation", "Adventure"],
-        "interests": ["beaches", "water sports", "nightlife"]
+        "interests": ["beaches", "water sports", "nightlife"],
+        "image": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=85",
+        "highlights": ["Beaches", "Water sports", "Coastal sunsets"]
     }
 ]
+
 
 
 # Destination recommendation route

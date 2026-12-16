@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Destinations | Wanderly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="/" class="logo">wanderly<span>.</span></a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/discover">Discover</a>
+        </nav>
+
+        <a href="/discover" class="nav-button">
+            Plan Another Trip ↗
+        </a>
+    </header>
+
+    <main class="results-section">
+
+        <!-- Heading -->
+        <div class="results-heading">
+            <p class="section-tag">✦ YOUR NEXT ADVENTURE</p>
+
+            <h1>Places worth <span>exploring.</span></h1>
+
+            <p class="results-description">
+                Starting from {{ starting_location }},
+                discover destinations matching your travel preferences.
+            </p>
+
+            <div class="trip-summary">
+                <span>Budget: ₹{{ budget }}</span>
+                <span>Travel style: {{ travel_style }}</span>
+            </div>
+        </div>
+
+        <!-- Destination Cards -->
+        {% if recommendations %}
+
+            <div class="results-grid">
+
+                {% for place in recommendations %}
+
+                    <article class="destination-card">
+
+                        <div class="destination-image">
+                            <img
+                                src="{{ place.image }}"
+                                alt="{{ place.name }} landscape"
+                                loading="lazy"
+                            >
+
+                            <span class="destination-location">
+                                {{ place.region }}
+                            </span>
+                        </div>
+
+                        <div class="destination-content">
+
+                            <div class="destination-title">
+                                <h2>{{ place.name }}</h2>
+                                <span class="destination-arrow">↗</span>
+                            </div>
+
+                            <p class="destination-highlights">
+                                {{ place.highlights | join(" · ") }}
+                            </p>
+
+                            <div class="destination-tags">
+                                {% for style in place.styles %}
+                                    <span>{{ style }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <div class="destination-details">
+
+                                <div>
+                                    <small>ESTIMATED BUDGET</small>
+                                    <strong>₹{{ place.budget }}</strong>
+                                </div>
+
+                                <div>
+                                    <small>DURATION</small>
+                                    <strong>{{ place.days }} days</strong>
+                                </div>
+
+                            </div>
+
+                            <a
+                                class="destination-button"
+                                href="https://www.google.com/maps/search/?api=1&query={{ place.name | urlencode }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Explore Destination ↗
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-results">
+                <h2>No matching destinations found.</h2>
+
+                <p>
+                    Try increasing your budget or changing your
+                    travel preferences.
+                </p>
+
+                <a href="/discover" class="primary-button">
+                    Change Preferences ↗
+                </a>
+            </div>
+
+        {% endif %}
+
+        <div class="results-footer">
+            <a href="/discover">← Change your travel preferences</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
