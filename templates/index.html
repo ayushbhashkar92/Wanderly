@@ -1,0 +1,108 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wanderly | Discover. Connect. Explore.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Cinematic Intro -->
+<div class="intro-screen" id="introScreen">
+
+    <div class="intro-content">
+
+        <h1 class="intro-logo">wanderly<span>.</span></h1>
+
+        <p class="intro-tagline">
+            DISCOVER. CONNECT. EXPLORE. REMEMBER.
+        </p>
+
+        <div class="intro-image"></div>
+
+        <p class="intro-caption">Your journey begins here.</p>
+
+    </div>
+
+</div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="/" class="logo">wanderly<span>.</span></a>
+
+        <nav>
+           <a href="/discover">Discover</a>
+            <a href="#community">Community</a>
+            <a href="#diary">Travel Diary</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="/discover" class="primary-button">
+    Explore Destinations ↗
+</a>
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <p class="hero-tag">
+                    <span></span> YOUR NEXT CHAPTER BEGINS HERE
+                </p>
+
+                <h1>
+                    The world is<br>
+                    waiting for <span>you.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover beautiful destinations, meet fellow explorers
+                    and preserve your journeys.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#discover" class="primary-button">
+                        Explore Destinations ↗
+                    </a>
+
+                    <a href="#community" class="secondary-button">
+                        Join the Community
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span>DISCOVER · CONNECT · EXPLORE · REMEMBER</span>
+                <span>01 / THE JOURNEY STARTS NOW</span>
+            </div>
+
+        </section>
+
+        
+    </main>
+
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+
