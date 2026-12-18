@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | Wanderly</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-background"></div>
+    <div class="auth-overlay"></div>
+
+    <nav class="auth-navbar">
+        <a href="/" class="auth-logo">wanderly.</a>
+
+        <div class="auth-nav-links">
+            <a href="/">Home</a>
+            <a href="/discover">Explore</a>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+
+        <section class="auth-intro">
+            <p class="auth-tagline">START YOUR JOURNEY</p>
+
+            <h1>
+                Every journey<br>
+                has a beginning.
+            </h1>
+
+            <p>
+                Join Wanderly, discover extraordinary places,
+                connect with explorers and preserve your memories.
+            </p>
+        </section>
+
+        <section class="auth-card">
+
+            <div class="auth-tabs">
+                <a href="/login">Log In</a>
+                <a href="/signup" class="active">Sign Up</a>
+            </div>
+
+            <h2>Create account</h2>
+
+            <p class="auth-subtitle">
+                Begin your next adventure with Wanderly.
+            </p>
+{% if error %}
+    <p class="auth-error">{{ error }}</p>
+{% endif %}
+
+{% if success %}
+    <p class="auth-success">{{ success }}</p>
+{% endif %}
+
+
+<form action="{{ url_for('signup') }}" method="POST">
+
+                <label for="fullName">Full name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="email">Email address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                >
+
+                <label for="confirmPassword">Confirm password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Confirm your password"
+                    required
+                >
+<button type="submit" class="auth-button">
+    Create Account
+</button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="/login">Log in</a>
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

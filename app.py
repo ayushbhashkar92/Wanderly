@@ -1,7 +1,16 @@
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
+from werkzeug.security import generate_password_hash
+from db import get_db_connection
+
+
+from flask import Flask, render_template, request, redirect, url_for, session
+from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
+
+app.secret_key = "wanderly_secret_key_2026"
+
 
 # Home page
 @app.route("/")
@@ -9,6 +18,123 @@ def home():
     return render_template("index.html")
 
 
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    if request.method == "POST":
+
+        email = request.form.get("email")
+        password = request.form.get("password")
+
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        cursor.execute(
+            "SELECT user_id, full_name, email, password FROM users WHERE email = %s",
+            (email,)
+        )
+
+        user = cursor.fetchone()
+
+        cursor.close()
+        conn.close()
+
+        if user and check_password_hash(user["password"], password):
+
+            session["user_id"] = user["user_id"]
+            session["user_name"] = user["full_name"]
+            session["user_email"] = user["email"]
+
+            return redirect(url_for("home"))
+
+        else:
+            return render_template(
+                "login.html",
+                error="Invalid email or password!"
+            )
+
+    return render_template("login.html")
+@app.route("/logout")
+def logout():
+
+    session.clear()
+
+    return redirect(url_for("home"))
+
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+
+    if request.method == "POST":
+
+        full_name = request.form.get("fullName", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirmPassword", "")
+
+        # Check empty fields
+        if not full_name or not email or not password or not confirm_password:
+            return render_template(
+                "signup.html",
+                error="Please fill in all fields."
+            )
+
+        # Check password match
+        if password != confirm_password:
+            return render_template(
+                "signup.html",
+                error="Passwords do not match."
+            )
+
+        # Check password length
+        if len(password) < 8:
+            return render_template(
+                "signup.html",
+                error="Password must contain at least 8 characters."
+            )
+
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        try:
+            # Check whether email already exists
+            cursor.execute(
+                "SELECT user_id FROM users WHERE email = %s",
+                (email,)
+            )
+
+            existing_user = cursor.fetchone()
+
+            if existing_user:
+                return render_template(
+                    "signup.html",
+                    error="This email is already registered."
+                )
+
+            # Hash password
+            hashed_password = generate_password_hash(password)
+
+            # Insert new user
+            cursor.execute(
+                """
+                INSERT INTO users (full_name, email, password)
+                VALUES (%s, %s, %s)
+                """,
+                (full_name, email, hashed_password)
+            )
+
+            connection.commit()
+
+            return render_template(
+                "signup.html",
+                success="Account created successfully! You can now log in."
+            )
+
+        finally:
+            cursor.close()
+            connection.close()
+
+    return render_template("signup.html")
+    return render_template("signup.html")
 # Discovery page
 @app.route("/discover")
 def discover():
