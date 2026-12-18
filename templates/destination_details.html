@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ place.name }} | Wanderly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="/" class="logo">wanderly<span>.</span></a>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/discover">Discover</a>
+        </nav>
+
+        <a href="/discover" class="nav-button">
+            Plan Another Trip ↗
+        </a>
+    </header>
+
+    <main class="destination-details-page">
+
+        <!-- Destination Hero -->
+        <section class="destination-hero">
+
+            <img src="{{ place.image }}"
+                 alt="{{ place.name }} landscape">
+
+            <div class="destination-hero-content">
+
+                <p class="section-tag">
+                    ✦ DISCOVER YOUR NEXT ADVENTURE
+                </p>
+
+                <h1>{{ place.name }}</h1>
+
+                <p>{{ place.region }}</p>
+
+            </div>
+
+        </section>
+
+        <!-- Destination Information -->
+        <section class="destination-information">
+
+            <div class="destination-intro">
+                <p class="section-tag">✦ EXPLORE THE DESTINATION</p>
+
+                <h2>Experience <span>{{ place.name }}</span></h2>
+
+                <p>
+                    Discover the beauty of {{ place.name }},
+                    located in {{ place.region }}.
+                    Explore its unique experiences and create
+                    unforgettable travel memories.
+                </p>
+            </div>
+
+            <!-- Highlights -->
+            <div class="destination-info-grid">
+
+                <div class="destination-info-card">
+                    <span>📍</span>
+                    <h3>Location</h3>
+                    <p>{{ place.region }}</p>
+                </div>
+
+                <div class="destination-info-card">
+                    <span>💰</span>
+                    <h3>Estimated Budget</h3>
+                    <p>₹{{ place.budget }}</p>
+                </div>
+
+                <div class="destination-info-card">
+                    <span>🗓️</span>
+                    <h3>Recommended Duration</h3>
+                    <p>{{ place.days }} Days</p>
+                </div>
+
+            </div>
+
+            </div>
+
+<!-- Nearby Attractions -->
+<section class="nearby-attractions-section">
+
+    <div class="attractions-heading">
+        <p class="section-tag">✦ EXPLORE AROUND YOU</p>
+        <h2>Nearby <span>Attractions</span></h2>
+        <p>Discover amazing places to visit during your stay in {{ place.name }}.</p>
+    </div>
+
+    <div class="attractions-grid">
+
+        {% for attraction in attractions %}
+
+            <article class="attraction-card">
+
+                <div class="attraction-image">
+                    {% if attraction.image %}
+                        <img src="{{ attraction.image }}"
+                             alt="{{ attraction.name }}"
+                             loading="lazy">
+                    {% else %}
+                        <div class="attraction-image-placeholder">
+                            <span>✦</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="attraction-content">
+
+                    <span class="attraction-category">
+                        {{ attraction.category }}
+                    </span>
+
+                    <h3>{{ attraction.name }}</h3>
+
+                    <p>{{ attraction.description }}</p>
+
+                    {% if attraction.entry_fee is not none %}
+                        <div class="attraction-fee">
+                            Entry Fee: ₹{{ attraction.entry_fee }}
+                        </div>
+                    {% else %}
+                        <div class="attraction-fee">
+                            Entry Fee: Not available
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+            <!-- Travel Styles -->
+            <div class="destination-highlights-section">
+
+                <h2>Perfect for</h2>
+
+                <div class="destination-highlights-list">
+                    {% for style in place.styles %}
+                        <span>{{ style }}</span>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <!-- Back Button -->
+            <div class="destination-back">
+                <a href="/discover">
+                    ← Explore More Destinations
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

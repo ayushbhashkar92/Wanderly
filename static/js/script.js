@@ -97,23 +97,17 @@ if (document.querySelector(".hero")) {
 }
 /* Destination Discovery Form */
 
+/* Destination Discovery Form */
+
 const discoveryForm = document.getElementById("discoveryForm");
 
 if (discoveryForm) {
-    discoveryForm.addEventListener("submit", function (event) {
-        event.preventDefault();
+    discoveryForm.addEventListener("submit", function () {
 
-        const preferences = {
-            startingLocation: document.getElementById("startingLocation").value,
-            budget: document.getElementById("budget").value,
-            duration: document.getElementById("duration").value,
-            travelStyle: document.getElementById("travelStyle").value,
-            interests: document.getElementById("interests").value
-        };
+        const button = discoveryForm.querySelector(".discover-button");
 
-        console.log("Travel Preferences:", preferences);
+        button.textContent = "Finding Destinations...";
 
-        document.getElementById("discoveryMessage").textContent =
-            "Your travel preferences have been collected!";
+        button.disabled = true;
     });
 }

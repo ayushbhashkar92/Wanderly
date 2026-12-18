@@ -1,16 +1,30 @@
 
-from flask import Flask, render_template, request, redirect, url_for
-from werkzeug.security import generate_password_hash
+from flask import (
+    Flask, render_template, request,
+    redirect, url_for, session
+)
+
+from werkzeug.security import (
+    generate_password_hash,
+    check_password_hash
+)
+
+from functools import wraps
 from db import get_db_connection
-
-
-from flask import Flask, render_template, request, redirect, url_for, session
-from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
 
 app.secret_key = "wanderly_secret_key_2026"
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
 
+        if "user_id" not in session:
+            return redirect(url_for("login"))
+
+        return f(*args, **kwargs)
+
+    return decorated_function
 
 # Home page
 @app.route("/")
@@ -60,6 +74,35 @@ def logout():
     session.clear()
 
     return redirect(url_for("home"))
+
+
+
+
+@app.route("/profile")
+@login_required
+def profile():
+
+    user_id = session["user_id"]
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute(
+        "SELECT user_id, full_name, email FROM users WHERE user_id = %s",
+        (user_id,)
+    )
+
+    user = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    if not user:
+        session.clear()
+        return redirect(url_for("login"))
+
+    return render_template("profile.html", user=user)
+
 
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
@@ -134,71 +177,16 @@ def signup():
             connection.close()
 
     return render_template("signup.html")
-    return render_template("signup.html")
+   
 # Discovery page
 @app.route("/discover")
 def discover():
     return render_template("discover.html")
 
 
-# Sample destination database
-
-destinations = [
-    {
-        "name": "Manali",
-        "region": "Himachal Pradesh",
-        "budget": 8500,
-        "days": 4,
-        "styles": ["Adventure", "Nature", "Road Trip"],
-        "interests": ["trekking", "mountains", "snow"],
-        "image": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85",
-        "highlights": ["Mountain views", "Trekking", "Snow adventures"]
-    },
-    {
-        "name": "Rishikesh",
-        "region": "Uttarakhand",
-        "budget": 4500,
-        "days": 3,
-        "styles": ["Adventure", "Relaxation", "Nature"],
-        "interests": ["rafting", "river", "yoga"],
-        "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
-        "highlights": ["River rafting", "Ganga ghats", "Yoga"]
-    },
-    {
-        "name": "Jaipur",
-        "region": "Rajasthan",
-        "budget": 7000,
-        "days": 3,
-        "styles": ["Culture", "Relaxation"],
-        "interests": ["forts", "heritage", "culture"],
-        "image": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=1000&q=85",
-        "highlights": ["Historic forts", "Palaces", "Local markets"]
-    },
-    {
-        "name": "Kasol",
-        "region": "Himachal Pradesh",
-        "budget": 6000,
-        "days": 4,
-        "styles": ["Adventure", "Nature"],
-        "interests": ["trekking", "mountains", "nature"],
-        "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85",
-        "highlights": ["Parvati Valley", "Nature walks", "Mountain cafés"]
-    },
-    {
-        "name": "Goa",
-        "region": "Goa",
-        "budget": 12000,
-        "days": 5,
-        "styles": ["Relaxation", "Adventure"],
-        "interests": ["beaches", "water sports", "nightlife"],
-        "image": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=85",
-        "highlights": ["Beaches", "Water sports", "Coastal sunsets"]
-    }
-]
 
 
 
-# Destination recommendation route
 @app.route("/recommend", methods=["POST"])
 def recommend():
 
@@ -206,7 +194,6 @@ def recommend():
     budget = int(request.form.get("budget"))
     duration = request.form.get("duration")
     travel_style = request.form.get("travelStyle")
-    interests = request.form.get("interests", "").lower()
 
     # Convert selected duration into maximum days
     duration_limits = {
@@ -216,18 +203,71 @@ def recommend():
         "10+": (10, 30)
     }
 
+    if duration not in duration_limits:
+        return "Invalid duration selected", 400
+
     min_days, max_days = duration_limits[duration]
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    try:
+        cursor.execute(
+            """
+            SELECT
+                d.destination_id,
+                d.name,
+                d.region,
+                d.description,
+                d.image,
+                d.estimated_budget AS budget,
+                d.recommended_days AS days,
+                GROUP_CONCAT(
+                    DISTINCT ds.travel_style SEPARATOR '||'
+                ) AS styles,
+                GROUP_CONCAT(
+                    DISTINCT a.name SEPARATOR '||'
+                ) AS highlights
+
+            FROM destinations d
+
+            LEFT JOIN destination_styles ds
+                ON d.destination_id = ds.destination_id
+
+            LEFT JOIN attractions a
+                ON d.destination_id = a.destination_id
+
+            GROUP BY d.destination_id
+            """
+        )
+
+        destinations = cursor.fetchall()
+
+    finally:
+        cursor.close()
+        conn.close()
 
     recommendations = []
 
     for place in destinations:
 
+        place["styles"] = (
+            place["styles"].split("||")
+            if place["styles"] else []
+        )
+
+        place["highlights"] = (
+            place["highlights"].split("||")
+            if place["highlights"] else []
+        )
+
         if (
-            place["budget"] <= budget
+            place["budget"] is not None
+            and place["days"] is not None
+            and place["budget"] <= budget
             and min_days <= place["days"] <= max_days
             and travel_style in place["styles"]
         ):
-
             recommendations.append(place)
 
     # Sort by estimated budget
@@ -239,6 +279,73 @@ def recommend():
         starting_location=starting_location,
         budget=budget,
         travel_style=travel_style
+    )
+
+
+
+# Individual Destination Details Page
+@app.route("/destination/<destination_name>")
+def destination_details(destination_name):
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    # Fetch destination from MySQL
+    cursor.execute(
+        """
+        SELECT
+            destination_id,
+            name,
+            region,
+            description,
+            image,
+            estimated_budget AS budget,
+            recommended_days AS days,
+            latitude,
+            longitude
+        FROM destinations
+        WHERE name = %s
+        """,
+        (destination_name,)
+    )
+
+    place = cursor.fetchone()
+
+    if not place:
+        cursor.close()
+        conn.close()
+        return "Destination not found", 404
+
+    # Fetch attractions belonging to this destination
+    cursor.execute(
+        """
+        SELECT *
+        FROM attractions
+        WHERE destination_id = %s
+        """,
+        (place["destination_id"],)
+    )
+
+    attractions = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    # Keep compatibility with the existing HTML template
+    place["highlights"] = [
+        attraction["name"] for attraction in attractions
+    ]
+
+    place["styles"] = list(dict.fromkeys(
+        attraction["category"]
+        for attraction in attractions
+        if attraction["category"]
+    ))
+
+    return render_template(
+        "destination_details.html",
+        place=place,
+        attractions=attractions
     )
 
 

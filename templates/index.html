@@ -37,40 +37,52 @@
     </div>
 
 </div>
-<header class="navbar">
-    <a href="/" class="logo">wanderly<span>.</span></a>
 
-    <nav>
+<header class="navbar">
+
+    <!-- Logo -->
+    <a href="/" class="logo">
+        wanderly<span>.</span>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links">
         <a href="/discover">Discover</a>
         <a href="#community">Community</a>
         <a href="#diary">Travel Diary</a>
         <a href="#about">About</a>
     </nav>
 
-    <div class="nav-actions">
-       {% if session.get('user_id') %}
+  
+<div class="nav-actions">
 
-    <span class="login-link">
-        Hi, {{ session.get('user_name') }}
-    </span>
+    {% if session.get('user_id') %}
 
-    <a href="{{ url_for('logout') }}" class="login-link">
-        Logout
-    </a>
+        <a href="{{ url_for('profile') }}" class="profile-avatar-nav"
+           title="My Profile">
+            {{ session.get('user_name', 'U')[0]|upper }}
+        </a>
 
-{% else %}
+        <span class="welcome-user">
+            Hi, {{ session.get('user_name') }}
+        </span>
 
-    <a href="{{ url_for('login') }}" class="login-link">
-        Log In
-    </a>
+        <a href="{{ url_for('logout') }}" class="login-link">
+            Logout
+        </a>
 
-{% endif %}
+    {% else %}
 
-<a href="/discover" class="nav-button">
-    Start Exploring ↗
-</a>
-    </div>
+        <a href="{{ url_for('login') }}" class="login-link">
+            Log In
+        </a>
+
+    {% endif %}
+
+</div>
+
 </header>
+
 
 
     <!-- Hero Section -->
@@ -96,9 +108,9 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#discover" class="primary-button">
-                        Explore Destinations ↗
-                    </a>
+                  <a href="{{ url_for('discover') }}" class="primary-button">
+    Explore Destinations ↗
+</a>
 
                     <a href="#community" class="secondary-button">
                         Join the Community
